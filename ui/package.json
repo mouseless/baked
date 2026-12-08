@@ -67,12 +67,12 @@
     "vue-tsc": "3.4.1"
   },
   "optionalDependencies": {
-    "@oxc-parser/binding-darwin-arm64": "0.159.0",
-    "@oxc-parser/binding-linux-arm64-gnu": "0.159.0",
-    "@oxc-parser/binding-linux-arm64-musl": "0.159.0",
-    "@oxc-parser/binding-linux-x64-gnu": "0.159.0",
-    "@oxc-parser/binding-linux-x64-musl": "0.159.0",
-    "@oxc-parser/binding-win32-x64-msvc": "0.159.0"
+    "@oxc-parser/binding-darwin-arm64": "0.162.0",
+    "@oxc-parser/binding-linux-arm64-gnu": "0.162.0",
+    "@oxc-parser/binding-linux-arm64-musl": "0.162.0",
+    "@oxc-parser/binding-linux-x64-gnu": "0.162.0",
+    "@oxc-parser/binding-linux-x64-musl": "0.162.0",
+    "@oxc-parser/binding-win32-x64-msvc": "0.162.0"
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
@@ -80,6 +80,7 @@
     "unrs-resolver@1.12.2": true
   },
   "overrides": {
-    "vue-sfc-transformer": "0.2.5"
+    "vue-sfc-transformer": "0.3.6",
+    "oxc-parser": "0.162.0"
   }
 }
