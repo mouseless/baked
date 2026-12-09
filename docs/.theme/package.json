@@ -4,15 +4,10 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "setup": "npm run lint && node -e \"process.env.APP_ENV ||= 'local'; const { spawnSync } = require('node:child_process'); const result = spawnSync(process.execPath, ['-r', 'dotenv/config', 'prebuild', 'dotenv_config_path=.env.' + process.env.APP_ENV], { stdio: 'inherit' }); process.exit(result.status ?? 1)\"",
-    "predev": "node -e \"const { spawnSync } = require('node:child_process'); const result = spawnSync(process.execPath, [process.env.npm_execpath, 'run', 'setup'], { env: { ...process.env, APP_ENV: 'local' }, stdio: 'inherit' }); process.exit(result.status ?? 1)\"",
-    "dev": "nuxi dev --dotenv .env.local",
-    "pregenerate": "npm run setup",
-    "generate": "node -e \"process.env.APP_ENV ||= 'local'; const { spawnSync } = require('node:child_process'); const result = spawnSync(process.execPath, ['node_modules/@nuxt/cli/bin/nuxi.mjs', 'generate', '--dotenv', '.env.' + process.env.APP_ENV, ...process.argv.slice(1)], { stdio: 'inherit' }); process.exit(result.status ?? 1)\" --",
-    "generate:local": "node -e \"const { spawnSync } = require('node:child_process'); const result = spawnSync(process.execPath, [process.env.npm_execpath, 'run', 'generate'], { env: { ...process.env, APP_ENV: 'local' }, stdio: 'inherit' }); process.exit(result.status ?? 1)\"",
-    "generate:production": "node -e \"const { spawnSync } = require('node:child_process'); const result = spawnSync(process.execPath, [process.env.npm_execpath, 'run', 'generate'], { env: { ...process.env, APP_ENV: 'production' }, stdio: 'inherit' }); process.exit(result.status ?? 1)\"",
+    "setup": "node -r dotenv/config prebuild",
+    "dev": "nuxi dev",
+    "generate": "nuxi generate",
     "postinstall": "nuxi prepare",
-    "prelocal": "npm run generate:local",
     "local": "npx http-server .output/public -p 3000"
   },
   "devDependencies": {

@@ -165,7 +165,10 @@ jobs:
         run: |
           cd docs/.theme/
           npm install
-          npm run generate:production
+          export APP_ENV=production
+          npm run lint
+          npm run setup -- "dotenv_config_path=.env.production"
+          npm run generate -- --dotenv .env.production
       - name: Upload Docs Artifacts
         uses: actions/upload-artifact@v7
         with:
