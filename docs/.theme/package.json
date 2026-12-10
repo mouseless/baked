@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "setup": "npm run lint && cross-env-shell \"node -r dotenv/config prebuild dotenv_config_path=.env.$APP_ENV\"",
+    "setup": "npm run lint && cross-env-shell node -r dotenv/config prebuild dotenv_config_path=.env.$APP_ENV",
     "predev": "cross-env APP_ENV=local npm run setup",
     "dev": "nuxi dev --dotenv .env.local",
     "pregenerate": "npm run setup",
