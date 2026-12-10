@@ -27,11 +27,11 @@ echo Invalid selection!
 exit /b 1
 
 :run_dev
-call :docs_win local dev
+call :run_npm dev
 goto command_result
 
 :run_local
-call :docs_win local serve
+call :run_npm local
 goto command_result
 
 :build
@@ -46,41 +46,20 @@ echo Invalid selection!
 exit /b 1
 
 :build_production
-call :docs_win production generate
+call :run_npm generate:production
 goto command_result
 
 :build_local
-call :docs_win local generate
+call :run_npm generate:local
 goto command_result
 
 :command_result
 exit /b %errorlevel%
 
-:docs_win
+:run_npm
 setlocal
-set "APP_ENV=%~1"
-set "DOCS_ACTION=%~2"
 pushd "%~dp0.theme" || (endlocal & exit /b 1)
-call npm.cmd run lint
-if errorlevel 1 goto docs_win_fail
-call npm.cmd run setup -- "dotenv_config_path=.env.%APP_ENV%"
-if errorlevel 1 goto docs_win_fail
-if /i "%DOCS_ACTION%"=="dev" (
-    call npm.cmd run dev -- --dotenv .env.%APP_ENV%
-) else if /i "%DOCS_ACTION%"=="generate" (
-    call npm.cmd run generate -- --dotenv .env.%APP_ENV%
-) else if /i "%DOCS_ACTION%"=="serve" (
-    call npm.cmd run generate -- --dotenv .env.%APP_ENV%
-    if errorlevel 1 goto docs_win_fail
-    call npm.cmd run local
-) else (
-    endlocal & popd & exit /b 2
-)
-set "DOCS_RC=%errorlevel%"
-popd
-endlocal & exit /b %DOCS_RC%
-
-:docs_win_fail
+call npm.cmd run %~1
 set "DOCS_RC=%errorlevel%"
 popd
 endlocal & exit /b %DOCS_RC%

@@ -24,7 +24,4 @@ jobs:
         run: |
           cd docs/.theme/
           npm install
-          export APP_ENV=production
-          npm run lint
-          npm run setup -- "dotenv_config_path=.env.production"
-          npm run generate -- --dotenv .env.production
+          npm run generate:production
