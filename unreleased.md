@@ -7,6 +7,7 @@
 | Microsoft.AspNetCore.Authentication.JwtBearer    | 10.0.13     | 10.0.16     |
 | Microsoft.AspNetCore.Mvc.NewtonsoftJson          | 10.0.13     | 10.0.16     |
 | Microsoft.AspNetCore.Mvc.Testing                 | 10.0.13     | 10.0.16     |
+| Microsoft.Bcl.Cryptography (_transitive_)        | 10.0.2      | 10.0.16     |
 | Microsoft.CodeAnalysis.CSharp                    | 5.9.0       | 5.12.0      |
 | Microsoft.Data.Sqlite.Core                       | 10.0.13     | 11.0.1      |
 | Microsoft.Extensions.Caching.Abstractions        | 10.0.13     | 11.0.1      |

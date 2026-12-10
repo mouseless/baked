@@ -50,6 +50,7 @@
     <PackageVersion Include="Virtuosity.Fody" Version="3.1.2" />
 
     <!-- Overrides -->
+    <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
   </ItemGroup>
 
