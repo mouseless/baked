@@ -1,28 +1,26 @@
 .PHONY: run build
 
 run:
-	@ \
-	echo "(1) Dev" ; \
-	echo "(2) Local" ; \
-	echo "" ; \
-	echo "Please select 1-2: " ; \
-	read srv ; \
-	if test $$srv -eq "1" ; then \
-		cd .theme ; npm run dev ; cd .. ; \
-	fi ; \
-	if test $$srv -eq "2" ; then \
-		cd .theme ; npm run local ; cd .. ; \
-	fi
+	@set -e; \
+	echo "(1) Dev"; \
+	echo "(2) Local"; \
+	echo ""; \
+	echo "Please select 1-2: "; \
+	read srv; \
+	case "$$srv" in \
+		1) cd .theme; npm run dev ;; \
+		2) cd .theme; npm run local ;; \
+		*) echo "Invalid selection"; exit 1 ;; \
+	esac
 build:
-	@ \
-	echo "(1) Production" ; \
-	echo "(2) Local" ; \
-	echo "" ; \
-	echo "Please select 1-2: " ; \
-	read srv ; \
-	if test $$srv -eq "1" ; then \
-		cd .theme ; npm run generate:production ; cd .. ; \
-	fi ; \
-	if test $$srv -eq "2" ; then \
-		cd .theme ; npm run generate:local ; cd .. ; \
-	fi
+	@set -e; \
+	echo "(1) Production"; \
+	echo "(2) Local"; \
+	echo ""; \
+	echo "Please select 1-2: "; \
+	read srv; \
+	case "$$srv" in \
+		1) cd .theme; npm run generate:production ;; \
+		2) cd .theme; npm run generate:local ;; \
+		*) echo "Invalid selection"; exit 1 ;; \
+	esac

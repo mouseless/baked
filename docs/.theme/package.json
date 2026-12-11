@@ -4,31 +4,32 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "setup": "npm run lint && node -r dotenv/config prebuild dotenv_config_path=.env.$APP_ENV",
-    "predev": "APP_ENV=local npm run setup",
+    "setup": "npm run lint && cross-env-shell node -r dotenv/config prebuild dotenv_config_path=.env.$APP_ENV",
+    "predev": "cross-env APP_ENV=local npm run setup",
     "dev": "nuxi dev --dotenv .env.local",
     "pregenerate": "npm run setup",
-    "generate": "nuxi generate --dotenv .env.$APP_ENV",
-    "generate:local": "APP_ENV=local npm run generate",
-    "generate:production": "APP_ENV=production npm run generate",
+    "generate": "cross-env-shell \"nuxi generate --dotenv .env.$APP_ENV\"",
+    "generate:local": "cross-env APP_ENV=local npm run generate",
+    "generate:production": "cross-env APP_ENV=production npm run generate",
     "postinstall": "nuxi prepare",
     "prelocal": "npm run generate:local",
     "local": "npx http-server .output/public -p 3000"
   },
   "devDependencies": {
     "@mouseless/prebuild": "mouseless/prebuild#v0.1.12",
-    "@nuxt/content": "3.16.1",
+    "@nuxt/content": "3.17.0",
     "@nuxt/eslint": "1.17.0",
-    "@pinia/nuxt": "1.0.2",
+    "cross-env": "10.1.0",
+    "@pinia/nuxt": "1.0.3",
     "log-symbols": "7.0.1",
-    "nuxt": "4.6.4",
-    "webpack": "5.111.1",
+    "nuxt": "4.7.1",
+    "webpack": "5.113.0",
     "yaml": "2.9.1"
   },
   "dependencies": {
-    "mermaid": "12.2.0",
-    "@tailwindcss/vite": "4.3.3",
-    "tailwindcss": "4.3.3"
+    "mermaid": "12.4.1",
+    "@tailwindcss/vite": "4.3.5",
+    "tailwindcss": "4.3.5"
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
