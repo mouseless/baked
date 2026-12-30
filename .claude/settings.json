@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -nc --arg c \"REPLY RULE (.agents/generic.md, top): one sentence, at most 20 words. No summary, no recap, no list of changes, files, counts or results; the user reads the files, not the reply, and an ok never answers a question buried in one.\" '{hookSpecificOutput:{hookEventName:\"UserPromptSubmit\",additionalContext:$c}}'"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Read|Write|Edit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -e -f \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/inside-repo.jq >/dev/null && jq -nc '{hookSpecificOutput:{hookEventName:\"PreToolUse\",permissionDecision:\"deny\",permissionDecisionReason:\"Stay inside the repo: no path outside it but ../ctt. Use the scratchpad for scratch files.\"}}' || true"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/no-code-comments.sh"
+          },
+          {
+            "type": "command",
+            "command": "find \"$CLAUDE_PROJECT_DIR\" \\( -path \"$CLAUDE_PROJECT_DIR/.git\" -o -name node_modules \\) -prune -o -user \"$(id -u)\" ! -perm -g+rw -exec chmod g+rwX {} + 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}

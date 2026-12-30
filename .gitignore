@@ -17,5 +17,8 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-# Local Codex instructions
-/AGENTS.md
+# tmp
+.tmp
+
+# claude
+.claude/settings.local.json
