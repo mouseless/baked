@@ -38,10 +38,16 @@ UI is a Nuxt module on PrimeVue and Tailwind.
   abstractions its code uses.
 - `core/src/Baked`: layers, features and recipes, a folder each. It references
   `Baked.Abstractions`, never the reverse.
+- `core/src/Baked.Tools`: the console app the build runs, itself built with
+  `Baked`. A command is a class in `Commands/` implementing `ICommand`, its
+  options its properties; `Command` binding feature turns it into a command.
 - `core/playground`: the test app. `Baked.Playground` is its domain, a folder
   per feature it demonstrates; `Baked.Playground.Application` bakes it.
 - `core/test/Baked.Test.Specs`: NUnit specs, its folders mirroring `Baked`'s.
   `core/test/Baked.Test.Load` holds the load tests.
+- `core/test/Baked.Test.Tools`: specs of `Baked.Tools`, a folder per command,
+  with a spec class for each thing it does. They run the command and check what
+  it prints.
 - `ui/src`: the Nuxt module; `runtime/components` and `runtime/composables` are
   what it ships.
 - `ui/playground`: the Nuxt app that shows the generated pages and the spec
