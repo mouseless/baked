@@ -1,5 +1,10 @@
 # Unreleased
 
+## Features
+
+- `CommandLine` layer is added to build command line tools using
+  `System.CommandLine`
+
 ## Library Upgrades
 
 | NuGet Package                                    | Old Version | New Version |

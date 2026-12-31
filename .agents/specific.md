@@ -97,6 +97,8 @@ edited by hand: `.kdl` exports in
     their parameters optional, so a spec sets only what it asserts on.
   - `extension(Mocker mockMe)` methods are named `The...` (`TheClient`) and
     return the mock; verifications are `Verify...` methods on it (`VerifySent`).
+  - In a spec's arrange step, `GiveMe` calls come before `MockMe` ones where
+    possible, and each mock is built in a statement of its own.
 - A spec class is named after the doc heading it covers, as a gerund
   (`AddingAndRemovingChildren`), with no `[TestFixture]` unless it's
   parameterized. A test name with a condition puts it apart with a double

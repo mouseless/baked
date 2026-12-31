@@ -75,8 +75,9 @@ Syntax and layout:
   lines, even for a single parameter, and for `record` as for `class`. A type
   with no primary constructor keeps `: Base` on the declaration line.
 - A call to a method with optional parameters passes them as named arguments
-  (`service.Method("required", optional: "value")`). More than 2 optional or
-  named arguments never go on one line.
+  (`service.Method("required", optional: "value")`). Up to 2 optional or named
+  arguments stay on the call's line; with 3 or more, each goes on an indented
+  line of its own.
 - Expression-bodied **methods** (constructors included) put `=>` at the end of
   the signature and the expression on its own line below, however short.
   Expression-bodied **properties** keep `=>` and the expression inline. The
