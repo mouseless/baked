@@ -1,4 +1,5 @@
 {
+  "maxProseWidth": 80,
   "hooks": {
     "UserPromptSubmit": [
       {
