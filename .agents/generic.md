@@ -124,7 +124,8 @@ one line and wait for the go.
 - Edge cases the same behaviour must get right are in scope, each with its
   failing case. What broadens the scope or changes a spec waits for the user.
 - A spec task touches no code, even a line away: its cases stay red until the
-  code's own task.
+  code's own task. Red means the specs build and fail; a build error isn't one,
+  so what they call is added empty, throwing "not implemented".
 - No failing specs at commit time. Try every change on the real binary, error
   paths and exit codes included.
 - "reviewed" alone: grep the touched files for the user's `TODO` notes,

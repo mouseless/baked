@@ -4,6 +4,8 @@
 
 - `CommandLine` layer is added to build command line tools using
   `System.CommandLine`
+- `Bake.New.WithoutBanner()` is added to build applications without printing a
+  banner
 
 ## Library Upgrades
 

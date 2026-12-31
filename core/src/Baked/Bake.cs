@@ -30,6 +30,11 @@ public class Bake(IBanner _banner, Func<Application> _newApplication,
         }
     }
 
+    public Bake WithoutBanner() =>
+        new(new NoBanner(), _newApplication,
+            _runFlags: _runFlags
+        );
+
     public Application Application(Action<ApplicationDescriptor> describe)
     {
         CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
