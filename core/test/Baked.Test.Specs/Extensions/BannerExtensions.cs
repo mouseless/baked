@@ -16,6 +16,9 @@ public static class BannerExtensions
     {
         public void VerifyPrinted() =>
             Mock.Get(banner).Verify(b => b.Print());
+
+        public void VerifyNotPrinted() =>
+            Mock.Get(banner).Verify(b => b.Print(), Times.Never);
     }
 
     extension(Stubber _)

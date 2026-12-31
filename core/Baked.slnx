@@ -8,10 +8,12 @@
   <Folder Name="/src/">
     <Project Path="src/Baked.Abstractions/Baked.Abstractions.csproj" />
     <Project Path="src/Baked/Baked.csproj" />
+    <Project Path="src/Baked.Tools/Baked.Tools.csproj" />
   </Folder>
 
   <Folder Name="/test/">
     <Project Path="test/Baked.Test.Specs/Baked.Test.Specs.csproj" />
+    <Project Path="test/Baked.Test.Tools/Baked.Test.Tools.csproj" />
   </Folder>
 
 </Solution>

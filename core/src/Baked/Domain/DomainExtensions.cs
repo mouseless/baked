@@ -27,26 +27,26 @@ public static class DomainExtensions
     // `BuildCSharpFriendlyName` helper and `GetCSharpFriendlyFullName`
     // (below) extension that prints out type name in code format that
     // compiles to be used in code generation.
-    static readonly Dictionary<Type, string> _cSharpKeywords = new()
+    static readonly Dictionary<string, string> _cSharpKeywords = new()
     {
-        [typeof(void)] = "void",
-        [typeof(object)] = "object",
-        [typeof(string)] = "string",
-        [typeof(bool)] = "bool",
-        [typeof(char)] = "char",
-        [typeof(decimal)] = "decimal",
-        [typeof(double)] = "double",
-        [typeof(float)] = "float",
-        [typeof(byte)] = "byte",
-        [typeof(sbyte)] = "sbyte",
-        [typeof(short)] = "short",
-        [typeof(ushort)] = "ushort",
-        [typeof(int)] = "int",
-        [typeof(uint)] = "uint",
-        [typeof(long)] = "long",
-        [typeof(ulong)] = "ulong",
-        [typeof(nint)] = "nint",
-        [typeof(nuint)] = "nuint"
+        [$"{typeof(void)}"] = "void",
+        [$"{typeof(object)}"] = "object",
+        [$"{typeof(string)}"] = "string",
+        [$"{typeof(bool)}"] = "bool",
+        [$"{typeof(char)}"] = "char",
+        [$"{typeof(decimal)}"] = "decimal",
+        [$"{typeof(double)}"] = "double",
+        [$"{typeof(float)}"] = "float",
+        [$"{typeof(byte)}"] = "byte",
+        [$"{typeof(sbyte)}"] = "sbyte",
+        [$"{typeof(short)}"] = "short",
+        [$"{typeof(ushort)}"] = "ushort",
+        [$"{typeof(int)}"] = "int",
+        [$"{typeof(uint)}"] = "uint",
+        [$"{typeof(long)}"] = "long",
+        [$"{typeof(ulong)}"] = "ulong",
+        [$"{typeof(nint)}"] = "nint",
+        [$"{typeof(nuint)}"] = "nuint"
     };
 
     static string BuildCSharpFriendlyName(this Type type, Type[] args)
@@ -213,7 +213,7 @@ public static class DomainExtensions
             if (type.IsGenericParameter) { return type.Name; }
             if (type.IsByRef) { return type.GetElementType()?.GetCSharpFriendlyFullName() ?? throw new($"`{type.FullName}` was expected to have element type but it didn't"); }
             if (type.IsPointer) { return $"{type.GetElementType()?.GetCSharpFriendlyFullName()}*" ?? throw new($"`{type.FullName}` was expected to have element type but it didn't"); }
-            if (_cSharpKeywords.TryGetValue(type, out var keyword)) { return keyword; }
+            if (_cSharpKeywords.TryGetValue($"{type}", out var keyword)) { return keyword; }
 
             if (type.IsArray)
             {

@@ -47,6 +47,17 @@ public class PrintingBanner : ArchitectureSpec
     }
 
     [Test]
+    public void Application_can_be_built_without_banner()
+    {
+        var banner = MockMe.ABanner();
+        var bake = GiveMe.ABake(banner: banner);
+
+        bake.WithoutBanner().Application(_ => { });
+
+        banner.VerifyNotPrinted();
+    }
+
+    [Test]
     public void Baked_banner_prints_baked_logo__version_and_project_links_to_console()
     {
         var banner = GiveMe.ABakedBanner();

@@ -23,6 +23,11 @@ Bake.New
 > `Baked` is automatically added as a global using so that you can directly make
 > a call to `Bake.New`.
 
+> [!TIP]
+>
+> `Bake.New` prints a banner to the console. Call `WithoutBanner()`
+> before `Application` to build your application without it.
+
 > [!NOTE]
 >
 > `Bake` always sets current culture to `CultureInfo.InvariantCulture` to avoid
